@@ -1,54 +1,67 @@
 const display = document.getElementById("display");
 
-function append(value){
+function append(value) {
+    const restrictedOperators = ["+", "-", "*"];
+    const lastChar = display.value.slice(-1);
+
+    // Prevent +, -, and * from being pressed twice in a row
+    if (
+        restrictedOperators.includes(value) &&
+        restrictedOperators.includes(lastChar)
+    ) {
+        return;
+    }
+
     display.value += value;
 }
 
-function clearDisplay(){
+function clearDisplay() {
     display.value = "";
 }
 
-function deleteLast(){
-    display.value = display.value.slice(0,-1);
+function deleteLast() {
+    display.value = display.value.slice(0, -1);
 }
 
-function calculate(){
+function calculate() {
+    if (display.value === "") return;
 
-    if(display.value === "") return;
-
-    try{
+    try {
         display.value = eval(display.value);
-    }
-    catch{
+    } catch {
         display.value = "Error";
 
-        setTimeout(()=>{
-            display.value="";
-        },1000);
+        setTimeout(() => {
+            display.value = "";
+        }, 1000);
     }
-
 }
 
 // Keyboard Support
-document.addEventListener("keydown",function(e){
-
+document.addEventListener("keydown", function (e) {
     const key = e.key;
 
-    if(!isNaN(key) || key==="." || key==="+" || key==="-" || key==="*" || key==="/"){
+    if (
+        !isNaN(key) ||
+        key === "." ||
+        key === "+" ||
+        key === "-" ||
+        key === "*" ||
+        key === "/"
+    ) {
         append(key);
     }
 
-    if(key==="Enter"){
+    if (key === "Enter") {
         e.preventDefault();
         calculate();
     }
 
-    if(key==="Backspace"){
+    if (key === "Backspace") {
         deleteLast();
     }
 
-    if(key==="Escape"){
+    if (key === "Escape") {
         clearDisplay();
     }
-
-});
+})
